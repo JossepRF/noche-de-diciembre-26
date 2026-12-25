@@ -3,14 +3,43 @@
 const get = id => document.getElementById(id);
 const birthday = Date.parse("2026-12-26T00:00:00-05:00");
 const digits = document.querySelectorAll(".clock b");
-const scenes = ["home", "gift", "letter", "cake", "final"];
+const scenes = ["home","gift","stars","letter","pairs","wall","cinema","cake","dates","final"];
 const memories = window.recuerdos || {photos:{}};
+const {clips,thumbs,tracks,sourcePlaylist,extras} = window.escenas;
 const playlist = /^[a-zA-Z0-9]{22}$/.test(memories.playlist) ? memories.playlist : "";
+const radio = get("radio");
+let lastTrack = "";
+function chooseTrack() {
+  const options = tracks.filter(id => id !== lastTrack);
+  lastTrack = options[Math.floor(Math.random()*options.length)];
+  get("spotify").src = "https://open.spotify.com/embed/track/" + lastTrack + "?theme=0";
+  get("whole").hidden = false;
+}
+function fullList() {
+  get("spotify").src = "https://open.spotify.com/embed/playlist/" + playlist + "?theme=0";
+  get("whole").hidden = true;
+}
+function expandRadio(expanded) {
+  get("music").classList.toggle("expanded",expanded);
+  get("jukebox").setAttribute("aria-expanded",String(expanded));
+  get("jukebox").setAttribute("aria-label",expanded ? "Minimizar reproductor" : "Mostrar reproductor de Spotify");
+  radio.inert = !expanded && current !== "music";
+}
+get("jukebox").onclick = () => expandRadio(!get("music").classList.contains("expanded"));
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape" && current!=="music") expandRadio(false);
+});
+document.addEventListener("pointerdown",event=>{
+  if(current!=="music" && !radio.contains(event.target) && !get("jukebox").contains(event.target)) expandRadio(false);
+});
 if (playlist) {
-  scenes.splice(scenes.indexOf("final"), 0, "music");
-  get("last").dataset.next = "music";
-  get("last").textContent = "Nuestras canciones";
+  scenes.unshift("music");
   get("listen").href = "https://open.spotify.com/playlist/" + playlist;
+  get("shuffle").hidden = playlist !== sourcePlaylist || tracks.length < 2;
+  get("shuffle").onclick = chooseTrack;
+  get("whole").onclick = fullList;
+  if (get("shuffle").hidden) fullList();
+  else chooseTrack();
 }
 
 const viewer = get("viewer");
@@ -51,7 +80,7 @@ viewer.addEventListener("touchend",e => {
 sequence.forEach((id,index) => {
   if (!album.length) return;
   const first = index * 2;
-  if (memories.photos[id]) album[first].src = memories.photos[id];
+  if (memories.photos[id]) thumbs[first] = album[first].src = memories.photos[id];
   const strip = document.createElement("div");
   strip.className = "prints";
   for (const key of [first,first+1]) {
@@ -97,13 +126,10 @@ function updateTime() {
 
 function show(id) {
   clearTimeout(opening);
-  if (id === "music" && playlist && !get("spotify").hasAttribute("src")) {
-    get("spotify").src = "https://open.spotify.com/embed/playlist/" + playlist + "?theme=0";
-  }
-  if (current === "music") get("spotify").removeAttribute("src");
-  get(current).hidden = true;
+  if (current === "cinema") setLoop(false);
+  if (current !== "music") get(current).hidden = true;
   get("unwrap").classList.remove("open");
-  get("back").hidden = id === "home";
+  get("back").hidden = id === scenes[0];
   if (id === "cake") {
     candles.forEach(c => c.disabled = false);
     get("tip").textContent = "Cierra los ojos y piensa en algo bonito.";
@@ -113,6 +139,10 @@ function show(id) {
   }
   current = id;
   get(id).hidden = false;
+  get("music").classList.toggle("docked",id !== "music");
+  get("jukebox").hidden = !playlist || id === "music";
+  expandRadio(false);
+  if (id === "cinema") project(film);
   window.scrollTo(0, 0);
   get(id).querySelector("h1,h2").focus({preventScroll:true});
   if (id === "final") celebrate();
@@ -125,7 +155,7 @@ get("unwrap").onclick = () => {
   if (get("unwrap").classList.contains("open")) return;
   get("unwrap").classList.add("open");
   celebrate();
-  opening = setTimeout(() => show("letter"), still ? 0 : 1350);
+  opening = setTimeout(() => show("stars"), still ? 0 : 1350);
 };
 const candles = [...document.querySelectorAll(".candle")];
 function extinguish(list) {
@@ -237,6 +267,9 @@ function celebrate() {
 function setMotion(paused) {
   still = paused;
   document.body.classList.toggle("still", still);
+  if (current === "cinema") {
+    setLoop(!still && !document.hidden);
+  }
   const label = still ? "Activar animaciones" : "Pausar animaciones";
   get("motion").setAttribute("aria-label", label);
   get("motion").title = label;
@@ -254,8 +287,193 @@ document.addEventListener("visibilitychange", () => {
   setMotion(still);
   if (!document.hidden) updateTime();
 });
+// Las actividades conservan su estado al avanzar y al volver.
+let film = 0;
+function mix(list) {
+  const a = list.slice();
+  for (let i=a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function makeButton(parent,label,action) {
+  const el = document.createElement("button");
+  el.type = "button";
+  el.setAttribute("aria-label",label);
+  el.onclick = action;
+  get(parent).append(el);
+  return el;
+}
+function miniature(parent,src) {
+  const image = new Image();
+  image.alt = "";
+  image.decoding = "async";
+  image.src = src;
+  parent.append(image);
+}
+function finishGame(section) {
+  get(section).querySelector(".skip").hidden = true;
+  get(section).querySelector(".primary").hidden = false;
+  celebrate();
+}
+function buildSky() {
+  const words = window.escenas.notes.words;
+  let glowing = 0;
+  const points = [[170,60],[91,26],[32,92],[89,164],[170,209],[251,164],[308,92],[249,26]];
+  const box=get("constellation");
+  points.forEach(([x,y],index)=>{
+    const star = makeButton("constellation","Encender estrella "+(index+1),()=>{
+      if(!star.classList.contains("lit")) {
+        star.classList.add("lit");
+        star.setAttribute("aria-pressed","true");
+        glowing++;
+        if(glowing===points.length){
+          box.classList.add("complete");
+          finishGame("stars");
+        }
+      }
+      get("star-word").textContent = words[index];
+      box.dataset.progress = glowing + " / " + points.length;
+    });
+    star.textContent = "✦";
+    star.setAttribute("aria-pressed","false");
+    star.style.left = x/3.4+"%";
+    star.style.top = y/2.3+"%";
+    star.style.animationDelay = (-index*.55)+"s";
+  });
+  box.dataset.progress = "0 / 8";
+}
+function deal() {
+  const grid=get("cards");
+  grid.replaceChildren();
+  get("replay").hidden=true;
+  get("pairs").querySelector(".primary").hidden=true;
+  get("pairs").querySelector(".skip").hidden=false;
+  const messages=window.escenas.notes.messages;
+  let first=null,locked=false,hits=0,attempts=0;
+  const score=()=>{get("score").textContent=hits+" de 6 parejas · "+attempts+" intentos"};
+  score();
+  get("pair-word").textContent="Si me das a elegir, siempre te elijo a ti.";
+  const pool=mix([0,1,2,3,4,8,9,10,11,12,17,19,24,28,31,33,35,37,40,42]).slice(0,6);
+  mix([...pool,...pool]).forEach((photo,i)=>{
+    const card=makeButton("cards","Carta "+(i+1),()=>{
+      if(locked||card.classList.contains("up")) return;
+      card.classList.add("up");
+      card.setAttribute("aria-label","Foto "+(pool.indexOf(photo)+1));
+      if(!first){first=card;return}
+      const other=first;
+      first=null;
+      attempts++;
+      if(other.dataset.id===card.dataset.id){
+        [other,card].forEach(c=>{
+          c.disabled=true;
+          c.classList.add("match");
+        });
+        get("pair-word").textContent=messages[hits++];
+        if(hits===6){
+          get("replay").hidden=false;
+          finishGame("pairs");
+        }
+      } else {
+        locked=true;
+        setTimeout(()=>{
+          [card,other].forEach(c=>{
+            c.classList.remove("up");
+            c.setAttribute("aria-label","Carta "+(Number(c.dataset.position)+1));
+          });
+          locked=false;
+        },850);
+      }
+      score();
+    });
+    card.dataset.id=photo;
+    card.dataset.position=i;
+    miniature(card,thumbs[photo]);
+  });
+}
+function buildHeart() {
+  const rows=[".##...##.","####.####","#########","####♥####",".#######.","..#####..","...###...","....#...."];
+  const ids=mix([...thumbs.keys(),...extras]);
+  const cats=new Set([10,31,33]),found=new Set();
+  rows.forEach((row,r)=>Array.from(row).forEach((mark,c)=>{
+    if(mark===".") return;
+    const idx=mark==="♥"?null:ids.pop();
+    const btn=makeButton("mosaic",idx===null?"Leer nota secreta":"Ver foto "+(idx+1),()=>{
+      if(idx===null){
+        get("found").textContent="En todas estas fotos hay algo que no sale. Mi sonrisa detrás de la cámara.";
+        celebrate();
+        return;
+      }
+      if(cats.has(idx)){
+        const before=found.size;
+        found.add(idx);
+        btn.classList.add("caught");
+        get("found").textContent=found.size===3?"¡Los tres! Has ganado una tarde de mimos y siesta juntos.":found.size+" de 3 · Queda algún bigotito por descubrir.";
+        if(found.size===3 && before<3) celebrate();
+      }
+      displayPhoto(idx);
+    });
+    btn.style.gridArea=(r+1)+" / "+(c+1);
+    if(idx===null)btn.textContent="♥";
+    else {
+      btn.dataset.photo=idx;
+      miniature(btn,thumbs[idx]);
+    }
+  }));
+}
+const filmLines=window.escenas.notes.filmLines;
+function setLoop(playing){
+  const frame=get("loop");
+  frame.src=playing?clips[film].src:clips[film].poster;
+  frame.style.animationPlayState=playing?"running":"paused";
+  get("playmark").hidden=playing;
+  get("loop-toggle").setAttribute("aria-label",playing?"Pausar recuerdo":"Ver recuerdo en movimiento");
+}
+function project(index) {
+  film=(index+clips.length)%clips.length;
+  const video=get("loop");
+  video.classList.toggle("portrait",film!==0);
+  video.classList.toggle("drift",film>=2);
+  get("film-line").textContent=filmLines[film];
+  Array.from(get("reels").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===film)));
+  setLoop(!still);
+}
+function buildCinema(){
+  get("loop-toggle").onclick=()=>setLoop(!get("playmark").hidden);
+  clips.forEach((clip,i)=>{
+    const b=makeButton("reels","Recuerdo en movimiento "+(i+1),()=>project(i));
+    miniature(b,clip.poster);
+  });
+}
+function buildDates(){
+  const plans=mix(window.escenas.notes.plans);
+  plans.forEach(([title,text],i)=>{
+    const b=makeButton("tickets","Abrir sobre "+(i+1),()=>{
+      for(const other of get("tickets").children)other.setAttribute("aria-pressed",String(other===b));
+      const voucher=get("voucher");
+      voucher.querySelector("h3").textContent=title;
+      voucher.querySelector("p").textContent=text;
+      voucher.hidden=false;
+      celebrate();
+    });
+    b.innerHTML='<span aria-hidden="true">♥</span>';
+    b.setAttribute("aria-pressed","false");
+  });
+}
+function startChapters(){
+  buildSky();
+  deal();
+  get("replay").onclick=deal;
+  buildHeart();
+  buildCinema();
+  buildDates();
+}
+
+startChapters();
 resize();
 setMotion(still);
 updateTime();
+show(scenes[0]);
 get("relock").hidden = !window.protectedAlbum;
 get("relock").onclick = () => location.reload();

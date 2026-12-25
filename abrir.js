@@ -41,6 +41,7 @@
       document.title = doc.title;
       window.recuerdos = payload.memories;
       window.album = payload.album;
+      window.escenas = payload.escenas;
       window.protectedAlbum = true;
       document.body.replaceWith(doc.body);
       archive = null;

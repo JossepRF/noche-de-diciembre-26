@@ -226,3 +226,96 @@ article:before{border-color:#b583519c}
  #unlock label{margin-top:8px}
 }
 @media(prefers-reduced-motion:no-preference){.record{animation:spin 24s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}.record span{animation:spin 24s linear reverse infinite}}
+/* El tocadiscos se queda montado durante todo el recorrido. */
+main{grid-template-columns:minmax(0,1fr)}
+#jukebox{right:calc(max(30px,env(safe-area-inset-right)) + 108px);background:radial-gradient(circle,#a53547 24%,#231424 26% 38%,#d5a06a 40%,#221523 42% 55%,#745043 56%,#1a1121 60%);border-color:#e3ba8b}
+#jukebox[aria-expanded=true]{box-shadow:0 0 12px #f7c48788}
+#music .player{width:min(100%,440px);padding:8px 8px 0;background:#180f21ed;border:1px solid #f9d19555;border-radius:21px;box-shadow:0 14px 35px #10051950}
+#music .player iframe{height:152px;box-shadow:none}
+.music-actions{display:flex;align-items:center;justify-content:space-evenly}
+.music-actions button,#listen{font: .88rem var(--sans);min-height:46px;color:#ffdfbf}
+#music.docked{display:block;position:fixed;top:calc(max(24px,env(safe-area-inset-top)) + 54px);right:24px;z-index:6;width:min(440px,calc(100vw - 24px));animation:none;pointer-events:none}
+#music.docked>:not(#radio){display:none}
+#music.docked #radio{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+#music.docked.expanded #radio{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+#music .kicker{margin-bottom:20px}
+#music h2{font-size:clamp(3rem,min(9vw,10svh),6.3rem)}
+#music .lead{font-size:clamp(1.2rem,2.9svh,1.6rem)}
+.kicker{font:clamp(.78rem,1.65svh,.91rem)/1.5 var(--sans);color:#fcdfb4;letter-spacing:.22em;text-transform:uppercase}
+.chapter{max-width:760px;text-shadow:0 2px 14px #11071c}
+.chapter h2{font-size:clamp(3.2rem,min(8.5svh,6.5vw),6rem);margin:13px auto 5px;line-height:1.12}
+.chapter .lead{font-size:clamp(1.3rem,3svh,1.72rem)}
+.chapter .primary{margin-top:17px}
+.chapter .again{margin-top:5px}
+.verse{font:italic clamp(1.35rem,3.3svh,1.85rem)/1.19 var(--roman);color:#ffe2c9;max-width:510px;margin:14px auto 0;text-wrap:balance}
+#constellation{position:relative;width:min(88%,46svh,430px);aspect-ratio:340/230;margin:24px auto 34px}
+#constellation svg{width:100%;stroke:#ffdeb46b;stroke-width:1.5;stroke-dasharray:3 6;fill:#f58caa08;overflow:visible}
+#constellation.complete svg{stroke:#ffe19b;filter:drop-shadow(0 0 8px #ff8383);fill:#ec7d8a30;stroke-dasharray:none}
+#constellation:after{content:attr(data-progress);position:absolute;inset:48% 30% auto;color:#ffe1cd;font:1.1rem var(--sans);letter-spacing:.13em;pointer-events:none}
+#constellation button{position:absolute;width:58px;height:58px;font:2.5rem/1 Georgia;color:#fff4cf;transform:translate(-50%,-50%);text-shadow:0 0 12px #ffdc86;animation:pulse 3s ease-in-out infinite}
+#constellation button.lit{animation:none;color:#ffbf82;text-shadow:0 0 16px #ff9169,0 0 30px #ffab56;font-size:3.3rem}
+@keyframes pulse{50%{opacity:.55;scale:.93}}
+#cards{width:min(96%,53svh,465px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px auto 16px;perspective:800px}
+#cards button{position:relative;aspect-ratio:.87;border-radius:7px;box-shadow:0 5px 12px #0b051944;transform-style:preserve-3d;transition:transform .38s}
+#cards button:before,#cards img{position:absolute;inset:0;border:1px solid #e1b584;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#cards button:before{content:"♥";display:grid;place-items:center;background:radial-gradient(circle,#721d37 18%,#e7b576 19%,#761f39 21%,transparent 23%),repeating-linear-gradient(45deg,#ffdaa516 0 1px,transparent 1px 8px),repeating-linear-gradient(-45deg,#ffdaa516 0 1px,transparent 1px 8px),linear-gradient(135deg,#9c3a4c,#59132d);box-shadow:inset 0 0 0 4px #6a2135,inset 0 0 0 5px #e7b9899e;color:#ffe0aa;font:1.2rem Georgia}
+#cards img{width:100%;height:100%;object-fit:cover;transform:rotateY(180deg);border:4px solid #fffaea}
+#cards .up{transform:rotateY(180deg)}
+#cards .match img{border-color:#ffcc93;box-shadow:0 0 14px #ffbd7c66}
+#score{font-size:.82rem;letter-spacing:.14em}
+#mosaic{width:min(100%,55svh,535px);display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(2px,.4vw,5px);margin:24px auto 10px}
+#mosaic button{aspect-ratio:1;position:relative;border-radius:3px;min-width:0;color:#ffb6b5;font:clamp(1.6rem,4vw,3rem)/1 Georgia;text-shadow:0 0 12px #eb8681;transition:transform .18s}
+#mosaic img,#reels img{display:block;width:100%;height:100%;object-fit:cover;border:2px solid #fff2e2;border-radius:inherit}
+#mosaic .caught:after{content:"♥";background:#8a1834;border-radius:50%;position:absolute;right:-3px;bottom:-4px;width:18px;height:18px;color:#fff;font:14px/18px Georgia}
+@media(hover:hover){#mosaic button:hover{transform:scale(1.32) rotate(-5deg);z-index:1}}
+#wall .lead{font-size:1.4rem}
+.screen{position:relative;margin:15px auto 10px;width:min(100%,570px);height:clamp(200px,37svh,390px);padding:10px 0;background:#130c14;border:1px solid #eec29355;box-shadow:0 15px 35px #09031966;overflow:hidden;border-radius:5px}
+.screen:before,.screen:after{content:"";position:absolute;top:2px;left:2%;width:96%;height:6px;background:repeating-linear-gradient(90deg,#ffe2bd88 0 10px,transparent 10px 18px)}
+.screen:after{top:auto;bottom:2px}
+#loop-toggle{display:block;width:100%;height:100%;overflow:hidden;position:relative}
+#loop{width:100%;height:100%;object-fit:contain;display:block}
+#loop.drift{animation:pan 9s ease-in-out infinite alternate}
+@keyframes pan{to{transform:scale(1.1)}}
+#playmark{display:grid;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);place-items:center;border:1px solid #fff9;border-radius:50%;width:46px;height:46px;background:#0c091666;color:#fff}
+#reels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:min(100%,460px);margin:14px auto}
+#reels button{aspect-ratio:1;overflow:hidden;border-radius:4px;opacity:.74}
+#reels button[aria-pressed=true]{outline:2px solid #ffd9a3;outline-offset:3px;opacity:1}
+#reels img{border-width:1px}
+#tickets{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,24px);margin:36px 0 32px}
+#tickets button{position:relative;width:min(28%,145px);aspect-ratio:1.36;background:linear-gradient(30deg,#e7ab9e,#fff1d8);border-radius:4px;box-shadow:0 9px 18px #0c001e66;transform:rotate(-8deg);transition:transform .3s}
+#tickets button:nth-child(2){transform:translateY(-12px);background:linear-gradient(30deg,#ecba85,#fff1cc)}
+#tickets button:nth-child(3){transform:rotate(8deg);background:linear-gradient(30deg,#e89baa,#ffded9)}
+#tickets button:before{content:"";position:absolute;inset:0;background:#fff1dd;clip-path:polygon(0 0,100% 0,50% 61%)}
+#tickets span{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);display:grid;place-items:center;width:28%;aspect-ratio:1;border-radius:50%;border:2px solid #ffdf9866;background:#91253b;color:#ffd399;box-shadow:0 3px 5px #66102077;font:clamp(.88rem,2vw,1.4rem) Georgia}
+#tickets button[aria-pressed=true]{transform:translateY(-23px) scale(1.08);box-shadow:0 0 18px #ffbba877}
+#voucher{width:min(100%,450px);margin:14px auto 24px;background:#fff1d8;color:#632638;border:5px double #a66240;padding:18px 23px;text-shadow:none;animation:appear .5s both}
+#voucher span{font:.78rem var(--sans);text-transform:uppercase;letter-spacing:.19em}
+#voucher h3{font:clamp(2rem,6vw,2.8rem) var(--script);margin:13px 0 6px}
+#voucher p{font:1.25rem/1.23 var(--roman)}
+#voucher small{font:italic 1.1rem var(--roman);display:block;margin-top:12px}
+@media(max-width:1049px),(max-aspect-ratio:1/1){
+ #music .prints{margin:22px auto 24px}
+ #music .print{width:min(30vw,16svh,155px)}
+ #music .lead{margin-bottom:16px;margin-top:0}
+ #music .kicker{margin-bottom:12px}
+ #music h2{font-size:clamp(2.6rem,12vw,4.7rem)}
+ #music.docked{right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 53px)}
+ #jukebox{right:124px}
+ .chapter h2{font-size:clamp(2.48rem,11vw,4.6rem)}
+ .chapter .kicker{font-size:.76rem;letter-spacing:.14em}
+ .chapter .lead,#wall .lead{font-size:1.23rem}
+ .verse{font-size:1.31rem}
+ #cards{gap:8px}
+ #mosaic img{border-width:1px}
+ .screen{height:min(42svh,375px)}
+ #music .primary{margin-top:18px}
+ main:has(#music:not(.docked)){padding-bottom:22px}
+ main:has(.chapter:not([hidden])){padding-bottom:40px}
+}
+@media(max-width:380px){.music-actions button,#listen{font-size:.79rem}#music .player{padding-inline:3px}}
+@media(max-height:540px) and (orientation:landscape){
+ main{padding-top:72px}
+ #cards{width:min(75vw,350px)}
+ #mosaic{width:min(80vw,420px)}
+ #constellation{width:min(80vw,320px)}
+}
