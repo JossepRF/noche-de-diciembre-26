@@ -256,11 +256,14 @@ main{grid-template-columns:minmax(0,1fr)}
 #constellation button.lit{animation:none;color:#ffbf82;text-shadow:0 0 16px #ff9169,0 0 30px #ffab56;font-size:3.3rem}
 @keyframes pulse{50%{opacity:.55;scale:.93}}
 #cards{width:min(96%,53svh,465px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px auto 16px;perspective:800px}
-#cards button{position:relative;aspect-ratio:.87;border-radius:7px;box-shadow:0 5px 12px #0b051944;transform-style:preserve-3d;transition:transform .38s}
+#cards button{position:relative;aspect-ratio:.87;border-radius:7px;box-shadow:0 5px 12px #0b051944}
 #cards button:before,#cards img{position:absolute;inset:0;border:1px solid #e1b584;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #cards button:before{content:"♥";display:grid;place-items:center;background:radial-gradient(circle,#721d37 18%,#e7b576 19%,#761f39 21%,transparent 23%),repeating-linear-gradient(45deg,#ffdaa516 0 1px,transparent 1px 8px),repeating-linear-gradient(-45deg,#ffdaa516 0 1px,transparent 1px 8px),linear-gradient(135deg,#9c3a4c,#59132d);box-shadow:inset 0 0 0 4px #6a2135,inset 0 0 0 5px #e7b9899e;color:#ffe0aa;font:1.2rem Georgia}
-#cards img{width:100%;height:100%;object-fit:cover;transform:rotateY(180deg);border:4px solid #fffaea}
-#cards .up{transform:rotateY(180deg)}
+#cards img{width:100%;height:100%;object-fit:cover;visibility:hidden;border:4px solid #fffaea}
+#cards .up img{visibility:visible;animation:turn-card .28s ease-out both}
+#cards .up:before{visibility:hidden}
+#cards button:not(.up):before{animation:turn-card .28s ease-out both}
+@keyframes turn-card{from{transform:perspective(450px) rotateY(85deg)}to{transform:perspective(450px) rotateY(0)}}
 #cards .match img{border-color:#ffcc93;box-shadow:0 0 14px #ffbd7c66}
 #score{font-size:.82rem;letter-spacing:.14em}
 #mosaic{width:min(100%,55svh,535px);display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(2px,.4vw,5px);margin:24px auto 10px}
