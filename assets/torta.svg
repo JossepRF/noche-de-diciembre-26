@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 264">
+<defs>
+ <linearGradient id="base"><stop stop-color="#b44373"/><stop offset=".17" stop-color="#ff8aab"/><stop offset=".5" stop-color="#ffb7ce"/><stop offset=".83" stop-color="#f87da2"/><stop offset="1" stop-color="#b14270"/></linearGradient>
+ <linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fffbf0"/><stop offset=".6" stop-color="#ffe7dc"/><stop offset="1" stop-color="#ffb9bb"/></linearGradient>
+ <radialGradient id="fruit" cx=".35" cy=".25" r=".8"><stop stop-color="#ff9886"/><stop offset=".4" stop-color="#fb4063"/><stop offset="1" stop-color="#941545"/></radialGradient>
+ <g id="berry">
+  <path fill="url(#fruit)" d="M-19 3Q-15-23 0-27Q15-25 19 4C24 26-23 26-19 3Z"/>
+  <path fill="#ffcd91" d="M-4-19l2 4 1-4m-10 9 2 4 1-4m11-2 2 4 1-4m7 8 1 4 1-4M-5 0l2 4 1-4m-12 5 1 4 2-4m15 2 1 4 2-4"/>
+ </g>
+ <g id="dollop" fill="url(#cream)"><ellipse rx="19" ry="12"/><path d="M-16-2Q-18-11-5-15Q3-18 1-24Q25-9 13-1Q1 7-16-2"/></g>
+ <g id="half"><use href="#dollop" x="64" y="185"/><use href="#dollop" x="88" y="196"/><use href="#dollop" x="117" y="204"/><use href="#dollop" x="149" y="210"/><use href="#dollop" x="182" y="213"/></g>
+</defs>
+<ellipse cx="200" cy="215" rx="194" ry="48" fill="#131232" opacity=".35"/>
+<ellipse cx="200" cy="205" rx="191" ry="49" fill="#a4769b"/>
+<ellipse cx="200" cy="199" rx="193" ry="49" fill="url(#cream)" stroke="#edb476" stroke-width="4"/>
+<path d="M48 70H352V181C352 244 48 244 48 181Z" fill="url(#base)"/>
+<path d="M48 151C48 218 352 218 352 151" fill="none" stroke="#ffe4d4" stroke-width="5"/>
+<use href="#half"/><use href="#half" transform="translate(400) scale(-1 1)"/>
+<path fill="url(#cream)" d="M45 66Q45 21 200 21T355 66V112C355 142 336 138 335 118S305 108 305 135C305 169 277 171 277 138C277 110 247 117 247 137C247 161 222 163 222 138C222 120 188 118 188 147C188 184 158 181 158 145C158 113 128 115 128 136C128 159 101 156 101 129C101 103 79 106 79 121C79 155 45 144 45 115Z"/>
+<ellipse cx="200" cy="65" rx="155" ry="46" fill="#fff5e6"/>
+<ellipse cx="200" cy="64" rx="132" ry="35" fill="#ffdae0"/>
+<use href="#berry" x="93" y="36"/><use href="#berry" x="305" y="36"/>
+<use href="#dollop" x="66" y="59"/><use href="#dollop" x="334" y="59"/>
+<use href="#berry" x="94" y="79"/><use href="#berry" x="306" y="79"/>
+<use href="#dollop" x="128" y="89"/><use href="#dollop" x="272" y="89"/>
+<use href="#berry" x="163" y="94"/><use href="#berry" x="237" y="94"/><use href="#dollop" x="200" y="97"/>
+<path d="M202 173C158 146 192 125 202 144C212 125 246 146 202 173Z" fill="#d84372" stroke="#ffeade" stroke-width="3"/>
+</svg>
