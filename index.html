@@ -16,9 +16,16 @@
   <div class="night" aria-hidden="true"></div>
   <main id="entrance">
     <form id="unlock" autocomplete="off" method="post">
-      <div class="record" aria-hidden="true"><span>♥</span></div>
+      <svg class="locket" aria-hidden="true" viewBox="0 0 120 86">
+        <g stroke="currentColor" stroke-width="1.2" fill="none">
+          <path d="M60 74C46 63 24 51 24 32C24 12 49 6 60 26C71 6 96 12 96 32C96 51 74 63 60 74Z"/>
+          <path d="M60 68C45 57 29 46 29 32C29 16 50 12 60 38C70 12 91 16 91 32C91 46 75 57 60 68Z"/>
+          <circle cx="60" cy="46" r="4"/><path d="M60 50V58M14 41h-9m105 0h-9"/>
+        </g>
+        <path fill="currentColor" d="M60 0Q61 9 68 10Q61 11 60 20Q59 11 52 10Q59 9 60 0M11 24L13 30L18 32L13 33L11 39L10 33L4 32L10 30ZM109 24L111 30L116 32L111 33L109 39L108 33L102 32L108 30Z"/>
+      </svg>
       <p class="date"><i></i>Una noche de boleros<i></i></p>
-      <h1>Solo para ti</h1>
+      <h1>Solo <em>para ti</em></h1>
       <label for="key">Ingresa la clave que te di</label>
       <div class="keyline">
         <input id="key" required type="password" enterkeyhint="go" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" aria-describedby="response">

@@ -97,8 +97,7 @@ sequence.forEach((id,index) => {
     print.onclick = () => displayPhoto(key);
     strip.append(print);
   }
-  const anchor = {home:".ornament",gift:"#unwrap",cake:".dessert",music:".player",final:".lead"}[id];
-  get(id).querySelector(anchor).before(strip);
+  (id === "music" ? get(id).querySelector(".turntable") : get(id)).prepend(strip);
   get(id).classList.add("album");
 });
 viewer.onclick = event => {
@@ -138,6 +137,7 @@ function show(id) {
     get("last").hidden = true;
   }
   current = id;
+  document.body.dataset.scene = id;
   get(id).hidden = false;
   get("music").classList.toggle("docked",id !== "music");
   get("jukebox").hidden = !playlist || id === "music";
