@@ -61,9 +61,9 @@ body:has(#letter:not([hidden])) .round{position:absolute}
 article{position:relative;text-align:left;padding:clamp(24px,4.6svh,45px) clamp(25px,4.5vw,53px);background:linear-gradient(135deg,#fff9ef,#ffe9e5);box-shadow:0 20px 80px #0c082666,0 1px 22px #ffadc625;color:#4f293f;border-radius:5px;animation:unfold .85s ease-out both;transform-origin:bottom}
 article:before{content:"";position:absolute;inset:9px;border:1px solid #ba6a7f69;pointer-events:none}
 article p:nth-of-type(2){animation-delay:.85s}
-article p:nth-of-type(3){animation-delay:1.15s}
+article p:nth-of-type(n+3):not(.sign){animation-delay:1.15s}
 #letter .primary{margin-top:24px}
-@keyframes unfold{from{opacity:0;transform:perspective(850px) rotateX(32deg) scale(.8)}}
+@keyframes unfold{from{opacity:0;transform:perspective(850px) rotateX(-14deg) scale(.97)}}
 #cake .lead{margin-top:.5em}
 .dessert{width:min(90vw,47svh,394px);aspect-ratio:1.1;position:relative;margin:10px auto}
 .dessert img{position:absolute;left:0;width:100%;bottom:0}
@@ -285,6 +285,8 @@ h1 em,h2 em{font-weight:400;color:var(--pink)}
 .again{display:block;margin:14px auto 0;min-height:44px;color:#ffe8d7;text-decoration:underline;text-underline-offset:5px;font:.94rem var(--sans)}
 .chapter h2{margin:10px auto 12px;font-size:clamp(2.35rem,min(5.1vw,6.5svh),4.25rem)}
 #letter{max-width:610px}
+#letter article{transform-origin:top}
+#letter .sign{text-wrap:balance}
 article h2,article .sign{font:italic clamp(2rem,4.4svh,2.85rem) var(--display);color:#842d4f;text-shadow:none}
 article p{font:clamp(1rem,2svh,1.09rem)/1.55 var(--roman);margin-top:1em;animation:appear .7s .55s both}
 article .sign{text-align:right;font:clamp(1.75rem,3.9svh,2.3rem) var(--script);animation-delay:1.45s;margin-top:.7em}
