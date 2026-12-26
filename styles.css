@@ -176,6 +176,8 @@ main{grid-template-columns:minmax(0,1fr)}
 .chapter{max-width:760px;text-shadow:0 2px 14px #11071c}
 .chapter .primary{margin-top:17px}
 .chapter .again{margin-top:5px}
+#star-word{min-height:2lh;display:grid;align-items:center}
+@media(max-width:355px){#star-word{min-height:3lh}}
 #constellation{position:relative;width:min(88%,46svh,430px);aspect-ratio:340/230;margin:24px auto 34px}
 #constellation svg{width:100%;stroke:#ffdeb46b;stroke-width:1.5;stroke-dasharray:3 6;fill:#f58caa08;overflow:visible}
 #constellation.complete svg{stroke:#ffe19b;filter:drop-shadow(0 0 8px #ff8383);fill:#ec7d8a30;stroke-dasharray:none}
