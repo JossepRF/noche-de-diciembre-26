@@ -9,8 +9,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src data: blob:; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Una noche de boleros</title>
   <link rel="icon" href="assets/corazon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="abrir.js"></script>
+  <link rel="stylesheet" href="styles.css?v=26p">
+  <script defer src="abrir.js?v=26p"></script>
 </head>
 <body>
   <div class="night" aria-hidden="true"></div>
@@ -34,7 +34,8 @@
         </button>
       </div>
       <button type="submit" class="primary">Abrir la sorpresa</button>
-      <p id="response" role="status" aria-live="polite"></p>
+      <p id="response" role="status" aria-live="polite">Al completar la clave empezará la música.</p>
+      <button id="intro-control" type="button" hidden>Pausar música</button>
       <noscript>Activa JavaScript para abrir la sorpresa.</noscript>
     </form>
   </main>

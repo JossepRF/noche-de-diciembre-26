@@ -8,6 +8,90 @@ const memories = window.recuerdos || {photos:{}};
 const {clips,thumbs,tracks,sourcePlaylist,extras} = window.escenas;
 const playlist = /^[a-zA-Z0-9]{22}$/.test(memories.playlist) ? memories.playlist : "";
 const radio = get("radio");
+// El mismo elemento conserva la posición durante toda la visita.
+const song = window.introTrack || new Audio();
+delete window.introTrack;
+song.loop = true;
+song.preload = "auto";
+let songURL;
+let retryOnStart = false;
+let streaming = false;
+const seek = get("seek-song");
+const playSong = get("play-song");
+const muteSong = get("mute-song");
+const timeLabel = s => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
+function songProgress() {
+  if(!Number.isFinite(song.duration)) return;
+  seek.max = song.duration;
+  seek.value = song.currentTime;
+  get("duration").textContent = timeLabel(song.duration);
+  get("elapsed").textContent = timeLabel(song.currentTime);
+  seek.setAttribute("aria-valuetext",timeLabel(song.currentTime)+" de "+timeLabel(song.duration));
+}
+function updateSong() {
+  const playing = !streaming && !song.paused && !song.error;
+  get("music").classList.toggle("playing",playing);
+  playSong.setAttribute("aria-label",playing ? "Pausar canción" : "Reproducir canción");
+  muteSong.setAttribute("aria-pressed",String(song.muted));
+  muteSong.setAttribute("aria-label",song.muted ? "Activar sonido" : "Silenciar canción");
+}
+function songNotice(text) {
+  get("song-hint").textContent = text;
+  get("song-hint").hidden = !text;
+}
+async function startSong() {
+  retryOnStart = false;
+  if(streaming) return;
+  try {
+    if(song.error) song.load();
+    await song.play();
+    songNotice("");
+  } catch(error) {
+    if(streaming || error.name === "AbortError") return;
+    retryOnStart = error.name === "NotAllowedError";
+    songNotice(retryOnStart ? "Toca ▶ para que empiece a sonar." : "No se pudo reproducir la canción. Prueba con Spotify.");
+  }
+  updateSong();
+}
+song.onplay = song.onpause = song.onvolumechange = updateSong;
+song.onloadedmetadata = song.ontimeupdate = songProgress;
+seek.oninput = () => { if(Number.isFinite(song.duration)) song.currentTime = Number(seek.value); };
+muteSong.onclick = () => { song.muted = !song.muted; updateSong(); };
+playSong.onclick = () => {
+  if(song.paused || song.error) startSong();
+  else { retryOnStart = false; song.pause(); }
+};
+get("music").querySelector(".primary").addEventListener("click",()=>{
+  if(retryOnStart && !streaming) startSong();
+});
+function loadSong() {
+  if (song.src) {
+    songURL = song.src;
+    songProgress();
+    updateSong();
+    if (song.paused && !song.userPaused) startSong();
+    if (song.error) songNotice("No se pudo reproducir la canción. Prueba con Spotify.");
+    return;
+  }
+  if (window.escenas.song) {
+    const raw = atob(window.escenas.song);
+    delete window.escenas.song;
+    const bytes = new Uint8Array(raw.length);
+    for(let i=0;i<bytes.length;i++) bytes[i]=raw.charCodeAt(i);
+    songURL = URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+    song.src = songURL;
+  } else if(!window.protectedAlbum) {
+    song.src = get("our-track").dataset.localSrc;
+  } else {
+    songNotice("Elige nuestra playlist para escuchar música.");
+    return;
+  }
+  startSong();
+}
+window.addEventListener("pagehide",()=>{
+  song.pause();
+  if(songURL) URL.revokeObjectURL(songURL);
+},{once:true});
 let lastTrack = "";
 function chooseTrack() {
   const options = tracks.filter(id => id !== lastTrack);
@@ -22,7 +106,7 @@ function fullList() {
 function expandRadio(expanded) {
   get("music").classList.toggle("expanded",expanded);
   get("jukebox").setAttribute("aria-expanded",String(expanded));
-  get("jukebox").setAttribute("aria-label",expanded ? "Minimizar reproductor" : "Mostrar reproductor de Spotify");
+  get("jukebox").setAttribute("aria-label",expanded ? "Minimizar reproductor" : "Mostrar reproductor");
   radio.inert = !expanded && current !== "music";
 }
 get("jukebox").onclick = () => expandRadio(!get("music").classList.contains("expanded"));
@@ -32,14 +116,29 @@ document.addEventListener("keydown",event=>{
 document.addEventListener("pointerdown",event=>{
   if(current!=="music" && !radio.contains(event.target) && !get("jukebox").contains(event.target)) expandRadio(false);
 });
+scenes.unshift("music");
+get("source-toggle").hidden = !playlist;
+get("playlist-link").hidden = !playlist;
 if (playlist) {
-  scenes.unshift("music");
   get("listen").href = "https://open.spotify.com/playlist/" + playlist;
+  get("playlist-link").href = get("listen").href;
   get("shuffle").hidden = playlist !== sourcePlaylist || tracks.length < 2;
   get("shuffle").onclick = chooseTrack;
   get("whole").onclick = fullList;
-  if (get("shuffle").hidden) fullList();
-  else chooseTrack();
+  get("source-toggle").onclick = () => {
+    streaming = !streaming;
+    get("streaming").hidden = !streaming;
+    get("our-track").hidden = streaming;
+    get("source-toggle").textContent = streaming ? "Volver a nuestra canción" : "Escuchar la playlist aquí";
+    if(streaming) {
+      song.pause();
+      fullList();
+    } else {
+      get("spotify").removeAttribute("src");
+      startSong();
+    }
+    updateSong();
+  };
 }
 
 const viewer = get("viewer");
@@ -140,7 +239,7 @@ function show(id) {
   document.body.dataset.scene = id;
   get(id).hidden = false;
   get("music").classList.toggle("docked",id !== "music");
-  get("jukebox").hidden = !playlist || id === "music";
+  get("jukebox").hidden = id === "music";
   expandRadio(false);
   if (id === "cinema") project(film);
   window.scrollTo(0, 0);
@@ -476,4 +575,5 @@ setMotion(still);
 updateTime();
 show(scenes[0]);
 get("relock").hidden = !window.protectedAlbum;
-get("relock").onclick = () => location.reload();
+get("relock").onclick = () => { song.pause(); location.reload(); };
+loadSong();

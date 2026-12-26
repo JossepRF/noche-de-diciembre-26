@@ -149,6 +149,8 @@ article:before{border-color:#b583519c}
 #reveal{position:absolute;right:2px;top:2px;width:48px;height:50px;display:grid;place-items:center;color:var(--pink)}
 #reveal[aria-pressed=false] .hidekey{display:none}
 #unlock .primary{margin-top:22px;min-width:210px}
+#intro-control{color:#ffdbb2;min-height:44px;padding:0 16px;border:1px solid #ffdbb25c;border-radius:28px;font:.87rem var(--sans)}
+#response:has(+ #intro-control:not([hidden])){min-height:1.5em;margin-bottom:6px}
 #response{font:.92rem/1.4 var(--sans);min-height:2.8em;margin:16px auto 0;text-shadow:0 1px 4px #10091a;color:#fff6ed}
 @media(max-width:600px){
  #unlock{width:min(100%,380px)}
@@ -167,6 +169,21 @@ main{grid-template-columns:minmax(0,1fr)}
 #jukebox[aria-expanded=true]{box-shadow:0 0 12px #f7c48788}
 #music .player{width:min(100%,414px);padding:6px 6px 0;background:#110b1abf;border:1px solid #fff0cf45;border-radius:18px;box-shadow:0 14px 35px #10051950}
 #music .player iframe{height:152px;box-shadow:none}
+#music:not(.playing) .vinyl{animation-play-state:paused}
+#our-track{padding:10px 13px 0}
+.track-row,.track-time{display:flex;align-items:center;gap:14px}
+.track-row button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:#ffd9c8}
+#play-song{background:linear-gradient(135deg,#ffedef,#ffa8bc);color:#46182b;box-shadow:0 2px 18px #ff94b431}
+#play-song svg{fill:currentColor;stroke:none;width:25px;height:25px}
+.pause-icon,.silent-icon,.playing .start-icon,#mute-song[aria-pressed=true] .wave-icon{display:none}
+.playing .pause-icon,#mute-song[aria-pressed=true] .silent-icon{display:block}
+.song-title{flex:1;text-align:left;line-height:1.15}
+.song-title strong{display:block;font:1.47rem/1.25 var(--display);color:var(--cream)}
+.song-title span{font:.82rem var(--sans);color:#f2bdc6}
+.track-time{gap:10px;margin-top:4px;color:#efc8c5;font:.75rem var(--sans);font-variant-numeric:tabular-nums}
+#seek-song{flex:1;min-width:0;margin:0;height:35px;accent-color:#ffc4d1;cursor:pointer}
+#song-hint{font:.83rem/1.4 var(--sans);padding-bottom:8px;color:#ffddba}
+#source-toggle{width:96%;border-top:1px solid #ffcbd52b;min-height:44px;font:.82rem var(--sans);color:#fbd7ae}
 .music-actions{display:flex;align-items:center;justify-content:space-evenly}
 .music-actions button,#listen{font: .86rem var(--sans);min-height:44px;color:#ffdfbf}
 #music.docked{display:block;position:fixed;top:calc(max(24px,env(safe-area-inset-top)) + 54px);right:24px;z-index:6;width:min(440px,calc(100vw - 24px));animation:none;pointer-events:none}
@@ -275,7 +292,8 @@ h1 em,h2 em{font-weight:400;color:var(--pink)}
 .clock div+div:before{font:clamp(1.45rem,3.4svh,2.1rem) var(--display);top:11%;color:#efbd9e}
 .lead,.chapter .lead,#wall .lead,.hint,#music .lead,.verse,.closing{font:clamp(1rem,2.35svh,1.25rem)/1.53 var(--roman);color:#fff1eb;margin:15px auto 0;text-shadow:0 1px 9px #14041ec9;text-wrap:balance}
 .lead,.hint,.closing,.verse{max-width:520px}
-#music .lead{font-size:1.04rem;margin:0 auto 18px}
+#playlist-link{display:inline-flex;align-items:center;justify-content:center;gap:.42em;min-height:44px;color:#ffe0bb;font:1rem/1.4 var(--roman);text-decoration-color:#e1ad7f91;text-underline-offset:5px;margin:-10px auto 10px}
+#playlist-link span{font:1.18rem var(--sans)}
 .verse,.closing,.hint{font-style:italic;color:#ffdecb}
 .hint{display:block;margin-top:25px}
 #wish,#final .lead{font:italic clamp(1.1rem,2.8svh,1.5rem)/1.55 var(--roman)}
@@ -344,7 +362,8 @@ article .sign{text-align:right;font:clamp(1.75rem,3.9svh,2.3rem) var(--script);a
  .chapter h2{font-size:clamp(1.83rem,8.5vw,3rem)}
  #stars h2,#wall h2{font-size:clamp(1.75rem,7.6vw,2.85rem)}
  .chapter .lead,.lead,.verse,#wall .lead,.hint,#music .lead{font-size:1rem;line-height:1.42}
- #music .lead{margin:0 auto 15px}
+ #music h2{font-size:clamp(1.65rem,8.45vw,3.3rem)}
+ #playlist-link{font-size:.96rem;margin:-8px auto 5px}
  #music .primary{margin-top:20px}
  #music .player{background:#150d1bf0}
  .turntable{--disc:min(22svh,38vw,209px);margin:30px 0 26px}
@@ -417,6 +436,9 @@ article .sign{text-align:right;font:clamp(1.75rem,3.9svh,2.3rem) var(--script);a
 }
 @media(max-height:620px) and (max-width:380px){
  #music .player iframe{height:80px}
+ #music .turntable{margin:18px auto 20px;--disc:min(20svh,34vw)}
+ #playlist-link{margin:-6px auto 0;font-size:.88rem}
+ #music .primary{margin-top:14px}
  #home.album,#final.album{--space:102px}
 }
 @media(prefers-reduced-motion:reduce){.night,.night::after{transition:none}}
